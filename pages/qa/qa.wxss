@@ -1,0 +1,212 @@
+/* pages/qa/qa.wxss */
+
+/* 搜索区域 */
+.search-section {
+  padding: 20rpx 30rpx;
+  background-color: var(--bg-color);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-color-light);
+  border-radius: 40rpx;
+  padding: 0 30rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: var(--text-color-lighter);
+  color: #fff;
+  font-size: 24rpx;
+}
+
+/* 分类标签 */
+.category-section {
+  padding: 10rpx 0;
+  background-color: var(--bg-color);
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.category-scroll {
+  white-space: nowrap;
+}
+
+.category-list {
+  display: inline-block;
+  padding: 0 20rpx;
+}
+
+.category-item {
+  display: inline-block;
+  padding: 10rpx 30rpx;
+  margin: 10rpx 10rpx 10rpx 0;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  background-color: var(--bg-color-light);
+  color: var(--text-color);
+}
+
+.category-item-active {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+/* 标签页 */
+.tab-section {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0;
+  background-color: var(--bg-color);
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.tab-list {
+  display: flex;
+  align-items: center;
+  border-radius: 10rpx;
+  background-color: var(--bg-color-light);
+  overflow: hidden;
+}
+
+.tab-item {
+  padding: 15rpx 40rpx;
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+
+.tab-item-active {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+/* 内容区域 */
+.content-section {
+  padding: 20rpx 0;
+  min-height: calc(100vh - 380rpx);
+}
+
+.faq-list, .question-list {
+  padding: 0 30rpx;
+}
+
+.faq-item, .question-item {
+  padding: 30rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.faq-item:last-child, .question-item:last-child {
+  border-bottom: none;
+}
+
+.faq-title, .question-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.faq-category, .question-category {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  background-color: rgba(74, 144, 226, 0.1);
+  color: var(--primary-color);
+  border-radius: 4rpx;
+  font-size: 22rpx;
+  margin-bottom: 15rpx;
+}
+
+.faq-desc {
+  font-size: 26rpx;
+  color: var(--text-color-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 15rpx;
+}
+
+.question-status {
+  padding: 4rpx 12rpx;
+  background-color: rgba(80, 200, 120, 0.1);
+  color: var(--secondary-color);
+  border-radius: 4rpx;
+  font-size: 22rpx;
+  margin-left: 15rpx;
+}
+
+.question-time {
+  font-size: 22rpx;
+  color: var(--text-color-lighter);
+  margin-left: auto;
+}
+
+/* 加载和空状态 */
+.loading, .empty, .load-more, .no-more {
+  text-align: center;
+  padding: 40rpx 0;
+  color: var(--text-color-lighter);
+  font-size: 28rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 提问区域 */
+.ask-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  background-color: var(--bg-color);
+  border-top: 2rpx solid var(--border-color);
+  z-index: 100;
+}
+
+.ask-input-container {
+  display: flex;
+  align-items: center;
+}
+
+.ask-input {
+  flex: 1;
+  height: 80rpx;
+  background-color: var(--bg-color-light);
+  border-radius: 40rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+}
+
+.ask-submit {
+  margin-left: 20rpx;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s;
+  width: 0;
+  padding: 0;
+}
+
+.ask-submit-show {
+  opacity: 1;
+  transform: scale(1);
+  width: 120rpx;
+  padding: 0 20rpx;
+}

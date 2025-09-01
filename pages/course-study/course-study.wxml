@@ -1,0 +1,93 @@
+<!--pages/course-study/course-study.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 顶部导航栏 -->
+    <view class="nav-bar">
+      <view class="nav-left" bindtap="navigateToCourseDetail">
+        <image class="nav-icon" src="/images/icon-back.png"></image>
+      </view>
+      <view class="nav-title">
+        <text class="course-name">{{courseInfo.name}}</text>
+        <text class="chapter-name">{{chapterInfo.title}}</text>
+      </view>
+      <view class="nav-right">
+        <text class="progress-text">{{studyProgress}}%</text>
+      </view>
+    </view>
+
+    <!-- 章节内容 -->
+    <view class="content-container">
+      <view class="chapter-content">
+        <block wx:if="{{chapterContent}}">
+          <view class="content-section" wx:for="{{chapterContent.sections}}" wx:key="id">
+            <text class="section-title">{{item.title}}</text>
+            <text class="section-content">{{item.content}}</text>
+            
+            <!-- 图片内容 -->
+            <block wx:if="{{item.images && item.images.length > 0}}">
+              <view class="image-list">
+                <image 
+                  class="content-image" 
+                  wx:for="{{item.images}}" 
+                  wx:key="id" 
+                  wx:for-item="image"
+                  src="{{image.url}}" 
+                  mode="widthFix"
+                ></image>
+              </view>
+            </block>
+            
+            <!-- 视频内容 -->
+            <block wx:if="{{item.videos && item.videos.length > 0}}">
+              <view class="video-list">
+                <view 
+                  class="video-item" 
+                  wx:for="{{item.videos}}" 
+                  wx:key="id" 
+                  wx:for-item="video"
+                >
+                  <image class="video-cover" src="{{video.coverUrl || '/images/default-video.png'}}"></image>
+                  <image class="video-play-icon" src="/images/icon-video-play.png"></image>
+                  <text class="video-title">{{video.title}}</text>
+                  <text class="video-duration">{{video.duration}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+        </block>
+        <view class="empty-tip" wx:else>
+          <text>暂无章节内容</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <view class="chapter-nav">
+        <view class="nav-btn {{!prevChapterId ? 'disabled' : ''}}" bindtap="navigateToPrevChapter">
+          <image class="nav-icon" src="/images/icon-prev.png"></image>
+          <text>上一章</text>
+        </view>
+        <view class="nav-btn {{!nextChapterId ? 'disabled' : ''}}" bindtap="navigateToNextChapter">
+          <text>下一章</text>
+          <image class="nav-icon" src="/images/icon-next.png"></image>
+        </view>
+      </view>
+      <button 
+        class="btn btn-primary btn-block" 
+        bindtap="completeStudy"
+        disabled="{{isCompleted}}"
+      >
+        {{isCompleted ? '已完成' : '完成学习'}}
+      </button>
+    </view>
+  </block>
+</view>

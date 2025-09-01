@@ -1,0 +1,104 @@
+/* pages/profile/profile.wxss */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-top: 20rpx;
+}
+
+/* 用户信息 */
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 30rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.user-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  margin-bottom: 20rpx;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 30rpx;
+}
+
+.btn-login {
+  width: 300rpx;
+}
+
+.btn-logout {
+  width: 300rpx;
+  margin-top: 0;
+}
+
+/* 功能列表 */
+.function-list {
+  margin-top: 10rpx;
+}
+
+.function-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.function-item:last-child {
+  border-bottom: none;
+}
+
+.function-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 20rpx;
+}
+
+.function-title {
+  font-size: 28rpx;
+  color: var(--text-color);
+  flex: 1;
+}
+
+.function-arrow {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 关于我们 */
+.about-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-text {
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+  margin-bottom: 15rpx;
+}
+
+.about-text:last-child {
+  margin-bottom: 0;
+}

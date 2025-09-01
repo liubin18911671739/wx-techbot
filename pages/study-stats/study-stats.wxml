@@ -1,0 +1,168 @@
+<!--pages/study-stats/study-stats.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 标签页切换 -->
+    <view class="tab-header">
+      <view 
+        class="tab-item {{currentTab === 'overview' ? 'active' : ''}}" 
+        data-tab="overview"
+        bindtap="switchTab"
+      >
+        <text>学习概览</text>
+      </view>
+      <view 
+        class="tab-item {{currentTab === 'daily' ? 'active' : ''}}" 
+        data-tab="daily"
+        bindtap="switchTab"
+      >
+        <text>每日学习</text>
+      </view>
+      <view 
+        class="tab-item {{currentTab === 'course' ? 'active' : ''}}" 
+        data-tab="course"
+        bindtap="switchTab"
+      >
+        <text>课程进度</text>
+      </view>
+    </view>
+
+    <!-- 学习概览 -->
+    <view class="tab-content" wx:if="{{currentTab === 'overview'}}">
+      <view class="card">
+        <view class="card-header">
+          <text class="card-title">学习概览</text>
+        </view>
+        <view class="card-body">
+          <view class="stats-grid">
+            <view class="stats-item">
+              <text class="stats-value">{{formatStudyTime(studyStats.totalStudyTime)}}</text>
+              <text class="stats-label">总学习时长</text>
+            </view>
+            <view class="stats-item">
+              <text class="stats-value">{{studyStats.studyDays}}</text>
+              <text class="stats-label">学习天数</text>
+            </view>
+            <view class="stats-item">
+              <text class="stats-value">{{formatStudyTime(studyStats.averageStudyTime)}}</text>
+              <text class="stats-label">平均学习时长</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="card-header">
+          <text class="card-title">课程统计</text>
+        </view>
+        <view class="card-body">
+          <view class="stats-grid">
+            <view class="stats-item">
+              <text class="stats-value">{{studyStats.totalCourses}}</text>
+              <text class="stats-label">总课程数</text>
+            </view>
+            <view class="stats-item">
+              <text class="stats-value">{{studyStats.completedCourses}}</text>
+              <text class="stats-label">已完成课程</text>
+            </view>
+            <view class="stats-item">
+              <text class="stats-value">{{studyStats.totalCourses > 0 ? Math.round(studyStats.completedCourses / studyStats.totalCourses * 100) : 0}}%</text>
+              <text class="stats-label">完成率</text>
+            </view>
+          </view>
+          <view class="progress-bar">
+            <view class="progress" style="width: {{studyStats.totalCourses > 0 ? Math.round(studyStats.completedCourses / studyStats.totalCourses * 100) : 0}}%"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="card-header">
+          <text class="card-title">作业统计</text>
+        </view>
+        <view class="card-body">
+          <view class="stats-grid">
+            <view class="stats-item">
+              <text class="stats-value">{{studyStats.totalHomework}}</text>
+              <text class="stats-label">总作业数</text>
+            </view>
+            <view class="stats-item">
+              <text class="stats-value">{{studyStats.completedHomework}}</text>
+              <text class="stats-label">已完成作业</text>
+            </view>
+            <view class="stats-item">
+              <text class="stats-value">{{studyStats.totalHomework > 0 ? Math.round(studyStats.completedHomework / studyStats.totalHomework * 100) : 0}}%</text>
+              <text class="stats-label">完成率</text>
+            </view>
+          </view>
+          <view class="progress-bar">
+            <view class="progress" style="width: {{studyStats.totalHomework > 0 ? Math.round(studyStats.completedHomework / studyStats.totalHomework * 100) : 0}}%"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 每日学习 -->
+    <view class="tab-content" wx:if="{{currentTab === 'daily'}}">
+      <view class="card">
+        <view class="card-header">
+          <text class="card-title">每日学习时长</text>
+        </view>
+        <view class="card-body">
+          <block wx:if="{{dailyStudyTime.length > 0}}">
+            <view class="chart-container">
+              <!-- 这里可以使用图表组件，如ec-canvas -->
+              <view class="chart-placeholder">
+                <text>每日学习时长图表</text>
+              </view>
+            </view>
+            <view class="daily-list">
+              <view class="daily-item" wx:for="{{dailyStudyTime}}" wx:key="date">
+                <text class="daily-date">{{item.date}}</text>
+                <text class="daily-time">{{formatStudyTime(item.studyTime)}}</text>
+              </view>
+            </view>
+          </block>
+          <view class="empty-tip" wx:else>
+            <text>暂无每日学习数据</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课程进度 -->
+    <view class="tab-content" wx:if="{{currentTab === 'course'}}">
+      <view class="card">
+        <view class="card-header">
+          <text class="card-title">课程学习进度</text>
+        </view>
+        <view class="card-body">
+          <block wx:if="{{courseProgress.length > 0}}">
+            <view class="course-list">
+              <view class="course-item" wx:for="{{courseProgress}}" wx:key="courseId">
+                <view class="course-info">
+                  <text class="course-name">{{item.courseName}}</text>
+                  <text class="course-progress">{{item.completedChapters}}/{{item.totalChapters}} 章节</text>
+                </view>
+                <view class="progress-bar">
+                  <view class="progress" style="width: {{item.totalChapters > 0 ? Math.round(item.completedChapters / item.totalChapters * 100) : 0}}%"></view>
+                </view>
+                <text class="progress-text">{{item.totalChapters > 0 ? Math.round(item.completedChapters / item.totalChapters * 100) : 0}}%</text>
+              </view>
+            </view>
+          </block>
+          <view class="empty-tip" wx:else>
+            <text>暂无课程进度数据</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

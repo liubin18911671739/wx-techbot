@@ -1,0 +1,44 @@
+<!--pages/my-courses/my-courses.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 空状态 -->
+    <view class="empty-container" wx:if="{{isEmpty}}">
+      <image class="empty-icon" src="/images/empty-courses.png"></image>
+      <text class="empty-text">暂无课程</text>
+      <button class="btn btn-primary btn-empty" bindtap="navigateToCourses">去选课</button>
+    </view>
+
+    <!-- 课程列表 -->
+    <block wx:else>
+      <view class="course-list">
+        <view 
+          class="course-item" 
+          wx:for="{{courseList}}" 
+          wx:key="courseId"
+          bindtap="navigateToCourseDetail"
+          data-id="{{item.courseId}}"
+        >
+          <image class="course-image" src="{{item.coverUrl || '/images/default-course.png'}}"></image>
+          <view class="course-info">
+            <text class="course-name">{{item.courseName}}</text>
+            <text class="course-teacher">{{item.teacherName || '未知教师'}}</text>
+            <view class="course-progress">
+              <text class="progress-text">进度：{{item.completedChapters}}/{{item.totalChapters}} 章节</text>
+              <view class="progress-bar">
+                <view class="progress" style="width: {{item.totalChapters > 0 ? Math.round(item.completedChapters / item.totalChapters * 100) : 0}}%"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

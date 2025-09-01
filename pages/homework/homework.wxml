@@ -1,0 +1,78 @@
+<!--pages/homework/homework.wxml-->
+<view class="container">
+  <!-- 筛选区域 -->
+  <view class="filter-section">
+    <view class="filter-bar" bindtap="toggleFilterPanel">
+      <view class="filter-text">
+        <text>{{filters.subject || '全部科目'}}</text>
+        <text class="filter-separator">|</text>
+        <text>{{filters.status === 0 ? '全部状态' : (filters.status === 1 ? '进行中' : '已完成')}}</text>
+      </view>
+      <image src="/images/arrow-down.png" class="filter-icon {{filterPanelVisible ? 'filter-icon-up' : ''}}"></image>
+    </view>
+    
+    <!-- 筛选面板 -->
+    <view class="filter-panel" wx:if="{{filterPanelVisible}}">
+      <view class="filter-group">
+        <view class="filter-title">科目</view>
+        <view class="filter-options">
+          <view class="filter-option {{filters.subject === '' ? 'filter-option-active' : ''}}" bindtap="selectSubject" data-subject="">全部</view>
+          <view class="filter-option {{filters.subject === item ? 'filter-option-active' : ''}}" wx:for="{{subjects}}" wx:key="*this" bindtap="selectSubject" data-subject="{{item}}">{{item}}</view>
+        </view>
+      </view>
+      
+      <view class="filter-group">
+        <view class="filter-title">状态</view>
+        <view class="filter-options">
+          <view class="filter-option {{filters.status === 0 ? 'filter-option-active' : ''}}" bindtap="selectStatus" data-status="0">全部</view>
+          <view class="filter-option {{filters.status === 1 ? 'filter-option-active' : ''}}" bindtap="selectStatus" data-status="1">进行中</view>
+          <view class="filter-option {{filters.status === 2 ? 'filter-option-active' : ''}}" bindtap="selectStatus" data-status="2">已完成</view>
+        </view>
+      </view>
+      
+      <view class="filter-actions">
+        <button class="btn btn-outline" bindtap="resetFilters">重置</button>
+        <button class="btn btn-primary" bindtap="applyFilters">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 作业列表区域 -->
+  <view class="homework-list-section">
+    <view class="homework-list" wx:if="{{!loading && homeworks.length > 0}}">
+      <view class="homework-item {{item.userStatus === 2 ? 'homework-completed' : ''}}" wx:for="{{homeworks}}" wx:key="_id">
+        <view class="homework-content" bindtap="navigateToHomeworkDetail" data-id="{{item._id}}">
+          <view class="homework-title">
+            <text>{{item.title}}</text>
+            <view class="homework-status" wx:if="{{item.userStatus === 2}}">已完成</view>
+          </view>
+          <view class="homework-meta">
+            <text class="homework-subject">{{item.subject}}</text>
+            <text class="homework-deadline">截止: {{item.deadline}}</text>
+          </view>
+          <view class="homework-desc">{{item.content}}</view>
+        </view>
+        <view class="homework-actions" wx:if="{{item.userStatus !== 2}}">
+          <button class="btn btn-sm btn-primary" bindtap="markAsCompleted" data-id="{{item._id}}" data-index="{{index}}">标记完成</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    
+    <view class="empty" wx:if="{{!loading && homeworks.length === 0}}">
+      <view class="empty-icon">📝</view>
+      <view class="empty-text">暂无作业</view>
+    </view>
+    
+    <view class="load-more" wx:if="{{!loading && hasMore && homeworks.length > 0}}">
+      <text>上拉加载更多</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{!loading && !hasMore && homeworks.length > 0}}">
+      <text>没有更多作业了</text>
+    </view>
+  </view>
+</view>

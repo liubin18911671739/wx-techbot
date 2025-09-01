@@ -1,0 +1,217 @@
+/* pages/homework-detail/homework-detail.wxss */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-top: 20rpx;
+}
+
+/* 作业信息 */
+.homework-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 20rpx;
+}
+
+.homework-desc {
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+}
+
+.homework-info-list {
+  margin-top: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  width: 180rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: var(--text-color);
+  flex: 1;
+}
+
+.info-value.deadline {
+  color: var(--danger-color);
+}
+
+/* 作业要求 */
+.homework-requirements {
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* 作业附件 */
+.attachment-list {
+  margin-top: 10rpx;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.attachment-item:last-child {
+  border-bottom: none;
+}
+
+.attachment-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 20rpx;
+}
+
+.attachment-name {
+  font-size: 28rpx;
+  color: var(--text-color);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-size {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+  margin-right: 20rpx;
+}
+
+.download-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 提交记录 */
+.submission-count {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+.submission-item {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.submission-item:last-child {
+  border-bottom: none;
+}
+
+.submission-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.submission-time {
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+
+.submission-status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.submission-status.pending {
+  color: var(--warning-color);
+  background-color: rgba(255, 152, 0, 0.1);
+}
+
+.submission-status.graded {
+  color: var(--success-color);
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.submission-status.rejected {
+  color: var(--danger-color);
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+.submission-meta {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10rpx;
+}
+
+.submission-score {
+  font-size: 28rpx;
+  color: var(--primary-color);
+  margin-bottom: 5rpx;
+}
+
+.submission-comment {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}
+
+.submission-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submission-arrow {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+/* 空提示 */
+.empty-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.empty-tip text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}

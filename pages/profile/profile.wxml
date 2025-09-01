@@ -1,0 +1,61 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 用户信息 -->
+    <view class="user-card">
+      <block wx:if="{{isLoggedIn}}">
+        <image class="user-avatar" src="{{userInfo.avatarUrl}}"></image>
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <button class="btn btn-outline btn-logout" bindtap="logout">退出登录</button>
+      </block>
+      <block wx:else>
+        <image class="user-avatar" src="/images/default-avatar.png"></image>
+        <text class="user-name">未登录</text>
+        <button class="btn btn-primary btn-login" bindtap="login">立即登录</button>
+      </block>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">功能列表</text>
+      </view>
+      <view class="card-body">
+        <view class="function-list">
+          <view 
+            class="function-item" 
+            wx:for="{{functionList}}" 
+            wx:key="id"
+            bindtap="navigateToFunction"
+            data-url="{{item.url}}"
+          >
+            <image class="function-icon" src="{{item.icon}}"></image>
+            <text class="function-title">{{item.title}}</text>
+            <image class="function-arrow" src="/images/icon-arrow-right.png"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 关于我们 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">关于我们</text>
+      </view>
+      <view class="card-body">
+        <view class="about-content">
+          <text class="about-text">在线学习平台是一款专注于提供优质教育资源的移动应用，致力于为用户提供便捷、高效的学习体验。</text>
+          <text class="about-text">版本号：1.0.0</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

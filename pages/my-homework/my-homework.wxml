@@ -1,0 +1,117 @@
+<!--pages/my-homework/my-homework.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 状态切换 -->
+    <view class="status-tabs">
+      <view 
+        class="tab-item {{currentStatus === 'all' ? 'active' : ''}}" 
+        data-status="all"
+        bindtap="switchStatus"
+      >
+        <text>全部</text>
+      </view>
+      <view 
+        class="tab-item {{currentStatus === 'pending' ? 'active' : ''}}" 
+        data-status="pending"
+        bindtap="switchStatus"
+      >
+        <text>待提交</text>
+      </view>
+      <view 
+        class="tab-item {{currentStatus === 'submitted' ? 'active' : ''}}" 
+        data-status="submitted"
+        bindtap="switchStatus"
+      >
+        <text>已提交</text>
+      </view>
+      <view 
+        class="tab-item {{currentStatus === 'graded' ? 'active' : ''}}" 
+        data-status="graded"
+        bindtap="switchStatus"
+      >
+        <text>已批改</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-container" wx:if="{{isEmpty}}">
+      <image class="empty-icon" src="/images/empty-homework.png"></image>
+      <text class="empty-text">暂无作业</text>
+    </view>
+
+    <!-- 作业列表 -->
+    <block wx:else>
+      <view class="homework-list">
+        <view 
+          class="homework-item" 
+          wx:for="{{homeworkList}}" 
+          wx:key="homeworkId"
+          bindtap="navigateToHomeworkDetail"
+          data-id="{{item.homeworkId}}"
+        >
+          <view class="homework-header">
+            <text class="homework-title">{{item.title}}</text>
+            <text class="tag {{item.status === 'pending' ? 'tag-warning' : (item.status === 'submitted' ? 'tag-info' : (item.status === 'graded' ? 'tag-success' : 'tag-danger'))}}">
+              {{item.status === 'pending' ? '待提交' : (item.status === 'submitted' ? '已提交' : (item.status === 'graded' ? '已批改' : '已退回'))}}
+            </text>
+          </view>
+          <view class="homework-info">
+            <text class="homework-course">{{item.courseName || '未知课程'}}</text>
+            <text class="homework-deadline">截止时间：{{item.deadline || '未知'}}</text>
+          </view>
+          
+          <!-- 提交信息 -->
+          <view class="submission-info" wx:if="{{item.status !== 'pending'}}">
+            <view class="submission-meta">
+              <text class="meta-label">提交时间：</text>
+              <text class="meta-value">{{item.submitTime || '未知'}}</text>
+            </view>
+            <view class="submission-meta" wx:if="{{item.status === 'graded'}}">
+              <text class="meta-label">得分：</text>
+              <text class="meta-value score">{{item.score || 0}}分</text>
+            </view>
+          </view>
+          
+          <!-- 操作按钮 -->
+          <view class="homework-actions">
+            <block wx:if="{{item.status === 'pending'}}">
+              <button 
+                class="btn btn-primary btn-small"
+                catchtap="navigateToHomeworkDetail"
+                data-id="{{item.homeworkId}}"
+              >
+                提交作业
+              </button>
+            </block>
+            <block wx:elif="{{item.status === 'submitted'}}">
+              <button 
+                class="btn btn-outline btn-small"
+                catchtap="navigateToHomeworkDetail"
+                data-id="{{item.homeworkId}}"
+              >
+                查看作业
+              </button>
+            </block>
+            <block wx:else>
+              <button 
+                class="btn btn-outline btn-small"
+                catchtap="navigateToSubmissionDetail"
+                data-id="{{item.submissionId}}"
+              >
+                查看详情
+              </button>
+            </block>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

@@ -1,0 +1,206 @@
+/* pages/question-detail/question-detail.wxss */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-top: 20rpx;
+}
+
+/* 问题信息 */
+.question-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 20rpx;
+}
+
+.question-content {
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.question-author {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-right: 20rpx;
+}
+
+.question-time {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}
+
+.question-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--border-color);
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  margin-left: 30rpx;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.share-btn::after {
+  display: none;
+}
+
+.action-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 10rpx;
+}
+
+.action-text {
+  font-size: 28rpx;
+  color: var(--text-color);
+  margin-right: 10rpx;
+}
+
+.action-count {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}
+
+/* 回答列表 */
+.answer-count {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+.answer-item {
+  padding: 30rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.answer-item:last-child {
+  border-bottom: none;
+}
+
+.answer-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.answer-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.answer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.answer-author {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 5rpx;
+}
+
+.answer-time {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+.answer-role {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  background-color: rgba(33, 150, 243, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.answer-content {
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.answer-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.answer-like {
+  display: flex;
+  align-items: center;
+}
+
+.like-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+
+.like-count {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+/* 提交回答 */
+.answer-input {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  background-color: var(--bg-color-light);
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: var(--text-color);
+  margin-bottom: 20rpx;
+}
+
+/* 空提示 */
+.empty-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.empty-tip text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}

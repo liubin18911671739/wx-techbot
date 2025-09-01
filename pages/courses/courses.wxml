@@ -1,0 +1,77 @@
+<!--pages/courses/courses.wxml-->
+<view class="container">
+  <!-- 筛选区域 -->
+  <view class="filter-section">
+    <view class="filter-bar" bindtap="toggleFilterPanel">
+      <view class="filter-text">
+        <text>{{filters.subject || '全部科目'}}</text>
+        <text class="filter-separator">|</text>
+        <text>{{filters.grade || '全部年级'}}</text>
+      </view>
+      <image src="/images/arrow-down.png" class="filter-icon {{filterPanelVisible ? 'filter-icon-up' : ''}}"></image>
+    </view>
+    
+    <!-- 筛选面板 -->
+    <view class="filter-panel" wx:if="{{filterPanelVisible}}">
+      <view class="filter-group">
+        <view class="filter-title">科目</view>
+        <view class="filter-options">
+          <view class="filter-option {{filters.subject === '' ? 'filter-option-active' : ''}}" bindtap="selectSubject" data-subject="">全部</view>
+          <view class="filter-option {{filters.subject === item ? 'filter-option-active' : ''}}" wx:for="{{subjects}}" wx:key="*this" bindtap="selectSubject" data-subject="{{item}}">{{item}}</view>
+        </view>
+      </view>
+      
+      <view class="filter-group">
+        <view class="filter-title">年级</view>
+        <view class="filter-options">
+          <view class="filter-option {{filters.grade === '' ? 'filter-option-active' : ''}}" bindtap="selectGrade" data-grade="">全部</view>
+          <view class="filter-option {{filters.grade === item ? 'filter-option-active' : ''}}" wx:for="{{grades}}" wx:key="*this" bindtap="selectGrade" data-grade="{{item}}">{{item}}</view>
+        </view>
+      </view>
+      
+      <view class="filter-actions">
+        <button class="btn btn-outline" bindtap="resetFilters">重置</button>
+        <button class="btn btn-primary" bindtap="applyFilters">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程列表区域 -->
+  <view class="course-list-section">
+    <view class="course-list" wx:if="{{!loading && courses.length > 0}}">
+      <view class="course-item" wx:for="{{courses}}" wx:key="_id">
+        <view class="course-content" bindtap="navigateToCourseDetail" data-id="{{item._id}}">
+          <view class="course-title">{{item.title}}</view>
+          <view class="course-meta">
+            <text class="course-subject">{{item.subject}}</text>
+            <text class="course-grade">{{item.grade}}</text>
+            <text class="course-time">{{item.publishTime}}</text>
+          </view>
+          <view class="course-desc">{{item.content}}</view>
+        </view>
+        <view class="course-actions">
+          <view class="course-favorite" bindtap="toggleFavorite" data-id="{{item._id}}" data-index="{{index}}" data-favorite="{{item.isFavorite}}">
+            <image src="/images/{{item.isFavorite ? 'favorite-active' : 'favorite'}}.png" class="icon"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    
+    <view class="empty" wx:if="{{!loading && courses.length === 0}}">
+      <view class="empty-icon">📚</view>
+      <view class="empty-text">暂无课程</view>
+    </view>
+    
+    <view class="load-more" wx:if="{{!loading && hasMore && courses.length > 0}}">
+      <text>上拉加载更多</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{!loading && !hasMore && courses.length > 0}}">
+      <text>没有更多课程了</text>
+    </view>
+  </view>
+</view>

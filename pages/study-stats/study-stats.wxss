@@ -1,0 +1,208 @@
+/* pages/study-stats/study-stats.wxss */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-top: 20rpx;
+}
+
+/* 标签页切换 */
+.tab-header {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 2rpx solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  position: relative;
+}
+
+.tab-item text {
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+
+.tab-item.active text {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 4rpx;
+  background-color: var(--primary-color);
+  border-radius: 2rpx;
+}
+
+/* 学习概览 */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10rpx;
+}
+
+.stats-item {
+  width: 33.33%;
+  padding: 20rpx 10rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10rpx;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+  text-align: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10rpx;
+  background-color: var(--border-color);
+  border-radius: 5rpx;
+  overflow: hidden;
+  margin-top: 20rpx;
+}
+
+.progress {
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 5rpx;
+  transition: width 0.3s;
+}
+
+/* 每日学习 */
+.chart-container {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 30rpx;
+}
+
+.chart-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color-light);
+  border-radius: 10rpx;
+}
+
+.chart-placeholder text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}
+
+.daily-list {
+  margin-top: 20rpx;
+}
+
+.daily-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.daily-item:last-child {
+  border-bottom: none;
+}
+
+.daily-date {
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+
+.daily-time {
+  font-size: 28rpx;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* 课程进度 */
+.course-list {
+  margin-top: 20rpx;
+}
+
+.course-item {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.course-item:last-child {
+  border-bottom: none;
+}
+
+.course-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15rpx;
+}
+
+.course-name {
+  font-size: 28rpx;
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+.course-progress {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  text-align: right;
+  margin-top: 5rpx;
+}
+
+/* 空提示 */
+.empty-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.empty-tip text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}

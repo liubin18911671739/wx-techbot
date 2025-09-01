@@ -1,0 +1,85 @@
+<!--pages/qa/qa.wxml-->
+<view class="container">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <input class="search-input" placeholder="搜索问题" value="{{keyword}}" bindinput="onSearch" />
+      <view class="search-clear" bindtap="clearSearch" wx:if="{{keyword}}">×</view>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="category-section">
+    <scroll-view scroll-x class="category-scroll">
+      <view class="category-list">
+        <view class="category-item {{activeCategory === item ? 'category-item-active' : ''}}" 
+              wx:for="{{categories}}" 
+              wx:key="*this" 
+              bindtap="switchCategory" 
+              data-category="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 标签页 -->
+  <view class="tab-section">
+    <view class="tab-list">
+      <view class="tab-item {{activeTab === 'faq' ? 'tab-item-active' : ''}}" bindtap="switchTab" data-tab="faq">常见问题</view>
+      <view class="tab-item {{activeTab === 'question' ? 'tab-item-active' : ''}}" bindtap="switchTab" data-tab="question">我的问题</view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-section">
+    <!-- 常见问题列表 -->
+    <view class="faq-list" wx:if="{{activeTab === 'faq' && !loading && faqs.length > 0}}">
+      <view class="faq-item" wx:for="{{faqs}}" wx:key="_id" bindtap="navigateToQuestionDetail" data-id="{{item._id}}" data-isfaq="true">
+        <view class="faq-title">{{item.question}}</view>
+        <view class="faq-category">{{item.category}}</view>
+        <view class="faq-desc">{{item.answer}}</view>
+      </view>
+    </view>
+    
+    <!-- 用户问题列表 -->
+    <view class="question-list" wx:if="{{activeTab === 'question' && !loading && userQuestions.length > 0}}">
+      <view class="question-item" wx:for="{{userQuestions}}" wx:key="_id" bindtap="navigateToQuestionDetail" data-id="{{item._id}}" data-isfaq="false">
+        <view class="question-title">{{item.content}}</view>
+        <view class="question-meta">
+          <text class="question-category">{{item.category}}</text>
+          <text class="question-status">{{item.status === 0 ? '待回复' : (item.status === 1 ? '已回复' : '已关闭')}}</text>
+          <text class="question-time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载状态 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{!loading && ((activeTab === 'faq' && faqs.length === 0) || (activeTab === 'question' && userQuestions.length === 0))}}">
+      <view class="empty-icon">❓</view>
+      <view class="empty-text">{{activeTab === 'faq' ? '暂无常见问题' : '暂无提问记录'}}</view>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{!loading && hasMore && ((activeTab === 'faq' && faqs.length > 0) || (activeTab === 'question' && userQuestions.length > 0))}}">
+      <text>上拉加载更多</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{!loading && !hasMore && ((activeTab === 'faq' && faqs.length > 0) || (activeTab === 'question' && userQuestions.length > 0))}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 提问区域 -->
+  <view class="ask-section">
+    <view class="ask-input-container">
+      <input class="ask-input" placeholder="请输入您的问题..." value="{{questionInput}}" bindinput="onQuestionInput" />
+      <button class="btn btn-primary ask-submit {{showSubmitBtn ? 'ask-submit-show' : ''}}" bindtap="submitQuestion">提交</button>
+    </view>
+  </view>
+</view>

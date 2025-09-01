@@ -1,0 +1,110 @@
+<!--pages/submission-detail/submission-detail.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 提交信息 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">提交信息</text>
+        <text class="tag {{submissionDetail.status === 'pending' ? 'tag-warning' : (submissionDetail.status === 'graded' ? 'tag-success' : 'tag-danger')}}">
+          {{submissionDetail.status === 'pending' ? '待批改' : (submissionDetail.status === 'graded' ? '已批改' : '已退回')}}
+        </text>
+      </view>
+      <view class="card-body">
+        <view class="submission-meta">
+          <view class="meta-item">
+            <text class="meta-label">提交时间：</text>
+            <text class="meta-value">{{submissionDetail.submitTime || '未知'}}</text>
+          </view>
+          <view class="meta-item" wx:if="{{submissionDetail.status === 'graded'}}">
+            <text class="meta-label">批改时间：</text>
+            <text class="meta-value">{{submissionDetail.gradeTime || '未知'}}</text>
+          </view>
+          <view class="meta-item" wx:if="{{submissionDetail.status === 'graded'}}">
+            <text class="meta-label">得分：</text>
+            <text class="meta-value score">{{submissionDetail.score || 0}}分</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作业信息 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">作业信息</text>
+      </view>
+      <view class="card-body">
+        <text class="homework-title">{{homeworkDetail.title || '未知作业'}}</text>
+        <view class="homework-meta">
+          <text class="homework-course">{{homeworkDetail.courseName || '未知课程'}}</text>
+          <text class="homework-deadline">截止时间：{{homeworkDetail.deadline || '未知'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交内容 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">提交内容</text>
+      </view>
+      <view class="card-body">
+        <text class="submission-content">{{submissionDetail.content || '无内容'}}</text>
+        
+        <!-- 附件列表 -->
+        <view class="attachment-section" wx:if="{{submissionDetail.attachments && submissionDetail.attachments.length > 0}}">
+          <view class="section-header">
+            <text class="section-title">附件</text>
+          </view>
+          
+          <view class="attachment-list">
+            <view 
+              class="attachment-item" 
+              wx:for="{{submissionDetail.attachments}}" 
+              wx:key="id"
+              bindtap="downloadAttachment"
+              data-url="{{item.url}}"
+              data-name="{{item.name}}"
+            >
+              <image 
+                class="attachment-icon" 
+                src="{{item.type === 'image' ? '/images/icon-image.png' : '/images/icon-document.png'}}"
+              ></image>
+              <view class="attachment-info">
+                <text class="attachment-name">{{item.name}}</text>
+                <text class="attachment-size">{{item.size}}</text>
+              </view>
+              <image class="download-icon" src="/images/icon-download.png"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 批改结果 -->
+    <view class="card" wx:if="{{submissionDetail.status === 'graded' || submissionDetail.status === 'rejected'}}">
+      <view class="card-header">
+        <text class="card-title">{{submissionDetail.status === 'graded' ? '批改结果' : '退回原因'}}</text>
+      </view>
+      <view class="card-body">
+        <text class="submission-comment">{{submissionDetail.comment || '无评语'}}</text>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <button 
+        class="btn btn-primary btn-block" 
+        bindtap="navigateToHomeworkDetail"
+      >
+        返回作业详情
+      </button>
+    </view>
+  </block>
+</view>

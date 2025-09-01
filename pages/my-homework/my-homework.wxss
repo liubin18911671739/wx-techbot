@@ -1,0 +1,179 @@
+/* pages/my-homework/my-homework.wxss */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-top: 20rpx;
+}
+
+/* 状态切换 */
+.status-tabs {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 2rpx solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  position: relative;
+}
+
+.tab-item text {
+  font-size: 28rpx;
+  color: var(--text-color);
+}
+
+.tab-item.active text {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 4rpx;
+  background-color: var(--primary-color);
+  border-radius: 2rpx;
+}
+
+/* 空状态 */
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}
+
+/* 作业列表 */
+.homework-list {
+  padding: 20rpx;
+}
+
+.homework-item {
+  background-color: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.homework-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.homework-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 20rpx;
+}
+
+.homework-info {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20rpx;
+}
+
+.homework-course {
+  font-size: 28rpx;
+  color: var(--text-color);
+  margin-bottom: 10rpx;
+}
+
+.homework-deadline {
+  font-size: 24rpx;
+  color: var(--danger-color);
+}
+
+/* 提交信息 */
+.submission-info {
+  background-color: var(--bg-color-light);
+  border-radius: 10rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.submission-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.submission-meta:last-child {
+  margin-bottom: 0;
+}
+
+.meta-label {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+  width: 140rpx;
+}
+
+.meta-value {
+  font-size: 24rpx;
+  color: var(--text-color);
+  flex: 1;
+}
+
+.meta-value.score {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* 操作按钮 */
+.homework-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-small {
+  width: 200rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+}

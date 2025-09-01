@@ -1,0 +1,166 @@
+/* pages/homework-submit/homework-submit.wxss */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-top: 20rpx;
+}
+
+/* 作业信息 */
+.homework-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 20rpx;
+}
+
+.homework-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.homework-course {
+  font-size: 28rpx;
+  color: var(--text-color);
+  margin-bottom: 10rpx;
+}
+
+.homework-deadline {
+  font-size: 28rpx;
+  color: var(--danger-color);
+}
+
+/* 作业要求 */
+.homework-requirements {
+  font-size: 28rpx;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* 提交作业 */
+.homework-input {
+  width: 100%;
+  min-height: 300rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  background-color: var(--bg-color-light);
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: var(--text-color);
+  margin-bottom: 30rpx;
+}
+
+/* 附件部分 */
+.attachment-section {
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.add-attachment {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  background-color: var(--bg-color-light);
+}
+
+.add-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+
+.add-text {
+  font-size: 24rpx;
+  color: var(--primary-color);
+}
+
+.attachment-list {
+  margin-top: 20rpx;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: var(--bg-color-light);
+  border-radius: 10rpx;
+  margin-bottom: 15rpx;
+}
+
+.attachment-item:last-child {
+  margin-bottom: 0;
+}
+
+.attachment-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 20rpx;
+}
+
+.attachment-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.attachment-name {
+  font-size: 28rpx;
+  color: var(--text-color);
+  margin-bottom: 5rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-size {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+.delete-icon {
+  width: 32rpx;
+  height: 32rpx;
+  padding: 10rpx;
+}
+
+/* 空提示 */
+.empty-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+  background-color: var(--bg-color-light);
+  border-radius: 10rpx;
+}
+
+.empty-tip text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}

@@ -1,0 +1,97 @@
+<!--pages/my-questions/my-questions.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 状态切换 -->
+    <view class="status-tabs">
+      <view 
+        class="tab-item {{currentStatus === 'all' ? 'active' : ''}}" 
+        data-status="all"
+        bindtap="switchStatus"
+      >
+        <text>全部</text>
+      </view>
+      <view 
+        class="tab-item {{currentStatus === 'pending' ? 'active' : ''}}" 
+        data-status="pending"
+        bindtap="switchStatus"
+      >
+        <text>待回复</text>
+      </view>
+      <view 
+        class="tab-item {{currentStatus === 'replied' ? 'active' : ''}}" 
+        data-status="replied"
+        bindtap="switchStatus"
+      >
+        <text>已回复</text>
+      </view>
+      <view 
+        class="tab-item {{currentStatus === 'resolved' ? 'active' : ''}}" 
+        data-status="resolved"
+        bindtap="switchStatus"
+      >
+        <text>已解决</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-container" wx:if="{{isEmpty}}">
+      <image class="empty-icon" src="/images/empty-questions.png"></image>
+      <text class="empty-text">暂无问题</text>
+    </view>
+
+    <!-- 问题列表 -->
+    <block wx:else>
+      <view class="question-list">
+        <view 
+          class="question-item" 
+          wx:for="{{questionList}}" 
+          wx:key="questionId"
+          bindtap="navigateToQuestionDetail"
+          data-id="{{item.questionId}}"
+        >
+          <view class="question-header">
+            <text class="question-title">{{item.title}}</text>
+            <text class="tag {{item.status === 'pending' ? 'tag-warning' : (item.status === 'replied' ? 'tag-info' : 'tag-success')}}">
+              {{item.status === 'pending' ? '待回复' : (item.status === 'replied' ? '已回复' : '已解决')}}
+            </text>
+          </view>
+          <view class="question-info">
+            <text class="question-course">{{item.courseName || '未知课程'}}</text>
+            <text class="question-time">提问时间：{{item.createTime || '未知'}}</text>
+          </view>
+          
+          <!-- 回复信息 -->
+          <view class="reply-info" wx:if="{{item.status !== 'pending'}}">
+            <view class="reply-meta">
+              <text class="meta-label">回复时间：</text>
+              <text class="meta-value">{{item.replyTime || '未知'}}</text>
+            </view>
+            <view class="reply-meta" wx:if="{{item.status === 'resolved'}}">
+              <text class="meta-label">解决时间：</text>
+              <text class="meta-value">{{item.resolveTime || '未知'}}</text>
+            </view>
+          </view>
+          
+          <!-- 操作按钮 -->
+          <view class="question-actions">
+            <button 
+              class="btn btn-outline btn-small"
+              catchtap="navigateToQuestionDetail"
+              data-id="{{item.questionId}}"
+            >
+              查看详情
+            </button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

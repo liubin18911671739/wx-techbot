@@ -1,0 +1,95 @@
+<!--pages/question-detail/question-detail.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 问题信息 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">问题详情</text>
+        <text class="tag tag-primary">{{questionDetail.category || '其他'}}</text>
+      </view>
+      <view class="card-body">
+        <text class="question-title">{{questionDetail.title}}</text>
+        <text class="question-content">{{questionDetail.content || '暂无问题描述'}}</text>
+        <view class="question-meta">
+          <text class="question-author">{{questionDetail.author || '匿名用户'}}</text>
+          <text class="question-time">{{questionDetail.createTime || '未知'}}</text>
+        </view>
+        <view class="question-actions">
+          <view class="action-item" bindtap="toggleLike">
+            <image class="action-icon" src="{{isLiked ? '/images/icon-like-active.png' : '/images/icon-like.png'}}"></image>
+            <text class="action-text">{{isLiked ? '已点赞' : '点赞'}}</text>
+            <text class="action-count">{{likeCount}}</text>
+          </view>
+          <button class="share-btn" open-type="share">
+            <image class="action-icon" src="/images/icon-share.png"></image>
+            <text class="action-text">分享</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 回答列表 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">回答列表</text>
+        <text class="answer-count">共{{answers.length}}个回答</text>
+      </view>
+      <view class="card-body">
+        <block wx:if="{{answers.length > 0}}">
+          <view class="answer-item" wx:for="{{answers}}" wx:key="_id">
+            <view class="answer-header">
+              <image class="answer-avatar" src="{{item.avatar || '/images/default-avatar.png'}}"></image>
+              <view class="answer-info">
+                <text class="answer-author">{{item.author || '匿名用户'}}</text>
+                <text class="answer-time">{{item.createTime || '未知'}}</text>
+              </view>
+              <text class="answer-role" wx:if="{{item.isTeacher}}">老师</text>
+            </view>
+            <view class="answer-content">
+              <text>{{item.content}}</text>
+            </view>
+            <view class="answer-footer">
+              <view class="answer-like">
+                <image class="like-icon" src="{{item.isLiked ? '/images/icon-like-small-active.png' : '/images/icon-like-small.png'}}"></image>
+                <text class="like-count">{{item.likeCount || 0}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view class="empty-tip" wx:else>
+          <text>暂无回答，快来抢沙发吧！</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交回答 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">提交回答</text>
+      </view>
+      <view class="card-body">
+        <textarea 
+          class="answer-input" 
+          placeholder="请输入您的回答..." 
+          value="{{answerContent}}"
+          bindinput="inputAnswerContent"
+        ></textarea>
+        <button 
+          class="btn btn-primary btn-block" 
+          bindtap="submitAnswer"
+          disabled="{{submitting}}"
+        >
+          {{submitting ? '提交中...' : '提交回答'}}
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,128 @@
+<!--pages/homework-detail/homework-detail.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 作业信息 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">作业信息</text>
+        <text class="tag {{homeworkDetail.status === 'not-started' ? 'tag-danger' : (homeworkDetail.status === 'in-progress' ? 'tag-warning' : 'tag-secondary')}}">
+          {{homeworkDetail.status === 'not-started' ? '未开始' : (homeworkDetail.status === 'in-progress' ? '进行中' : '已完成')}}
+        </text>
+      </view>
+      <view class="card-body">
+        <text class="homework-title">{{homeworkDetail.title}}</text>
+        <text class="homework-desc">{{homeworkDetail.description || '暂无作业描述'}}</text>
+        <view class="homework-info-list">
+          <view class="info-item">
+            <text class="info-label">课程名称：</text>
+            <text class="info-value">{{homeworkDetail.courseName || '未知'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">截止时间：</text>
+            <text class="info-value deadline">{{homeworkDetail.deadline || '未知'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">发布时间：</text>
+            <text class="info-value">{{homeworkDetail.publishTime || '未知'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">作业类型：</text>
+            <text class="info-value">{{homeworkDetail.type || '普通作业'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作业要求 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">作业要求</text>
+      </view>
+      <view class="card-body">
+        <text class="homework-requirements">{{homeworkDetail.requirements || '暂无作业要求'}}</text>
+      </view>
+    </view>
+
+    <!-- 作业附件 -->
+    <view class="card" wx:if="{{homeworkDetail.attachments && homeworkDetail.attachments.length > 0}}">
+      <view class="card-header">
+        <text class="card-title">作业附件</text>
+      </view>
+      <view class="card-body">
+        <view class="attachment-list">
+          <view 
+            class="attachment-item" 
+            wx:for="{{homeworkDetail.attachments}}" 
+            wx:key="id"
+            bindtap="downloadAttachment"
+            data-id="{{item.id}}"
+          >
+            <image class="attachment-icon" src="/images/icon-attachment.png"></image>
+            <text class="attachment-name">{{item.name}}</text>
+            <text class="attachment-size">{{item.size}}</text>
+            <image class="download-icon" src="/images/icon-download.png"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交记录 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">提交记录</text>
+        <text class="submission-count">共{{submissionRecords.length}}次提交</text>
+      </view>
+      <view class="card-body">
+        <block wx:if="{{submissionRecords.length > 0}}">
+          <view 
+            class="submission-item" 
+            wx:for="{{submissionRecords}}" 
+            wx:key="_id"
+            bindtap="viewSubmissionDetail"
+            data-id="{{item._id}}"
+          >
+            <view class="submission-info">
+              <text class="submission-time">{{item.submitTime}}</text>
+              <text class="submission-status {{item.status === 'pending' ? 'pending' : (item.status === 'graded' ? 'graded' : 'rejected')}}">
+                {{item.status === 'pending' ? '待批改' : (item.status === 'graded' ? '已批改' : '已退回')}}
+              </text>
+            </view>
+            <view class="submission-meta">
+              <text class="submission-score" wx:if="{{item.status === 'graded'}}">
+                得分：{{item.score}}分
+              </text>
+              <text class="submission-comment" wx:if="{{item.comment}}">
+                评语：{{item.comment}}
+              </text>
+            </view>
+            <view class="submission-action">
+              <image class="submission-arrow" src="/images/icon-arrow-right.png"></image>
+            </view>
+          </view>
+        </block>
+        <view class="empty-tip" wx:else>
+          <text>暂无提交记录</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <button 
+        class="btn btn-primary btn-block" 
+        bindtap="navigateToHomeworkSubmit"
+        disabled="{{homeworkDetail.status === 'completed'}}"
+      >
+        {{isSubmitted ? '重新提交' : '提交作业'}}
+      </button>
+    </view>
+  </block>
+</view>

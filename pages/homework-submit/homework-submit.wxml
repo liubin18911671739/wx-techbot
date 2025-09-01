@@ -1,0 +1,93 @@
+<!--pages/homework-submit/homework-submit.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 作业信息 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">作业信息</text>
+      </view>
+      <view class="card-body">
+        <text class="homework-title">{{homeworkDetail.title}}</text>
+        <view class="homework-meta">
+          <text class="homework-course">{{homeworkDetail.courseName || '未知课程'}}</text>
+          <text class="homework-deadline">截止时间：{{homeworkDetail.deadline || '未知'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作业要求 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">作业要求</text>
+      </view>
+      <view class="card-body">
+        <text class="homework-requirements">{{homeworkDetail.requirements || '暂无作业要求'}}</text>
+      </view>
+    </view>
+
+    <!-- 提交作业 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">提交作业</text>
+      </view>
+      <view class="card-body">
+        <textarea 
+          class="homework-input" 
+          placeholder="请输入作业内容..." 
+          value="{{homeworkContent}}"
+          bindinput="inputHomeworkContent"
+        ></textarea>
+        
+        <!-- 附件列表 -->
+        <view class="attachment-section">
+          <view class="section-header">
+            <text class="section-title">附件</text>
+            <view class="add-attachment" bindtap="chooseAttachment">
+              <image class="add-icon" src="/images/icon-add.png"></image>
+              <text class="add-text">添加附件</text>
+            </view>
+          </view>
+          
+          <view class="attachment-list" wx:if="{{attachments.length > 0}}">
+            <view class="attachment-item" wx:for="{{attachments}}" wx:key="id">
+              <image 
+                class="attachment-icon" 
+                src="{{item.type === 'image' ? '/images/icon-image.png' : '/images/icon-document.png'}}"
+              ></image>
+              <view class="attachment-info">
+                <text class="attachment-name">{{item.name}}</text>
+                <text class="attachment-size">{{item.size}}</text>
+              </view>
+              <image 
+                class="delete-icon" 
+                src="/images/icon-delete.png"
+                bindtap="deleteAttachment"
+                data-id="{{item.id}}"
+              ></image>
+            </view>
+          </view>
+          
+          <view class="empty-tip" wx:else>
+            <text>暂无附件</text>
+          </view>
+        </view>
+        
+        <button 
+          class="btn btn-primary btn-block" 
+          bindtap="submitHomework"
+          disabled="{{submitting}}"
+        >
+          {{submitting ? '提交中...' : '提交作业'}}
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

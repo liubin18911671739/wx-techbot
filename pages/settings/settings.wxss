@@ -1,0 +1,47 @@
+/* pages/settings/settings.wxss */
+
+/* 设置项列表 */
+.setting-list {
+  margin-top: 10rpx;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 20rpx;
+}
+
+.setting-title {
+  font-size: 28rpx;
+  color: var(--text-color);
+  flex: 1;
+}
+
+.setting-arrow {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 版本信息 */
+.version-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.version-text {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}

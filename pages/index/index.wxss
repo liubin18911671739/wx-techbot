@@ -1,0 +1,218 @@
+/* pages/index/index.wxss */
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+  margin-top: 20rpx;
+}
+
+/* 未登录提示 */
+.not-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.not-login-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.not-login-text {
+  font-size: 32rpx;
+  color: var(--text-color-light);
+  margin-bottom: 40rpx;
+}
+
+/* 学习概览卡片 */
+.study-overview-card {
+  margin-bottom: 20rpx;
+}
+
+.overview-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.overview-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10rpx;
+  background-color: var(--border-color);
+  border-radius: 5rpx;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 5rpx;
+  transition: width 0.3s;
+}
+
+/* 今日课程 */
+.course-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.course-item:last-child {
+  border-bottom: none;
+}
+
+.course-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+  margin-right: 20rpx;
+}
+
+.course-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 5rpx;
+}
+
+.course-time {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+  margin-bottom: 5rpx;
+}
+
+.course-teacher {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+}
+
+.course-status {
+  margin-left: 20rpx;
+}
+
+/* 作业提醒 */
+.homework-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.homework-item:last-child {
+  border-bottom: none;
+}
+
+.homework-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.homework-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 5rpx;
+}
+
+.homework-desc {
+  font-size: 24rpx;
+  color: var(--text-color-lighter);
+  margin-bottom: 5rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.homework-deadline {
+  font-size: 24rpx;
+  color: var(--danger-color);
+}
+
+.homework-status {
+  margin-left: 20rpx;
+}
+
+/* 快速访问入口 */
+.quick-access {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx 0;
+  background-color: var(--bg-color-light);
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.quick-access-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.quick-access-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 10rpx;
+}
+
+.quick-access-text {
+  font-size: 24rpx;
+  color: var(--text-color);
+}
+
+/* 空提示 */
+.empty-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.empty-tip text {
+  font-size: 28rpx;
+  color: var(--text-color-lighter);
+}

@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/courses/courses",
+    "pages/homework/homework",
+    "pages/qa/qa",
+    "pages/course-detail/course-detail",
+    "pages/homework-detail/homework-detail",
+    "pages/question-detail/question-detail",
+    "pages/study-stats/study-stats",
+    "pages/course-study/course-study",
+    "pages/homework-submit/homework-submit",
+    "pages/submission-detail/submission-detail",
+    "pages/profile/profile",
+    "pages/my-courses/my-courses",
+    "pages/my-homework/my-homework",
+    "pages/my-questions/my-questions",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "在线学习平台",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F7F7"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1296db",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/courses/courses",
+        "text": "课程"
+      },
+      {
+        "pagePath": "pages/homework/homework",
+        "text": "作业"
+      },
+      {
+        "pagePath": "pages/qa/qa",
+        "text": "答疑"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,132 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 未登录提示 -->
+  <view class="not-login" wx:elif="{{!userInfo}}">
+    <image class="not-login-icon" src="/images/not-login.png"></image>
+    <text class="not-login-text">您还未登录，请先登录</text>
+    <button class="btn btn-primary btn-block" bindtap="checkLogin">立即登录</button>
+  </view>
+
+  <!-- 主要内容 -->
+  <block wx:else>
+    <!-- 学习概览卡片 -->
+    <view class="card study-overview-card">
+      <view class="card-header">
+        <text class="card-title">学习概览</text>
+      </view>
+      <view class="card-body">
+        <view class="overview-stats">
+          <view class="overview-stat">
+            <text class="stat-value">{{studyOverview.todayStudyTime}}</text>
+            <text class="stat-label">今日学习(分钟)</text>
+          </view>
+          <view class="overview-stat">
+            <text class="stat-value">{{studyOverview.weekProgress}}%</text>
+            <text class="stat-label">本周进度</text>
+          </view>
+          <view class="overview-stat">
+            <text class="stat-value">{{studyOverview.completedHomework}}</text>
+            <text class="stat-label">完成作业</text>
+          </view>
+        </view>
+        <view class="progress-bar">
+          <view class="progress" style="width: {{studyOverview.weekProgress}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日课程 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">今日课程</text>
+        <text class="card-action" bindtap="navigateToCourses">查看更多</text>
+      </view>
+      <view class="card-body">
+        <block wx:if="{{todayCourses.length > 0}}">
+          <view 
+            class="course-item" 
+            wx:for="{{todayCourses}}" 
+            wx:key="_id"
+            bindtap="navigateToCourseDetail"
+            data-id="{{item._id}}"
+          >
+            <image class="course-image" src="{{item.coverImage || '/images/default-course.png'}}"></image>
+            <view class="course-info">
+              <text class="course-name">{{item.name}}</text>
+              <text class="course-time">{{item.startTime}} - {{item.endTime}}</text>
+              <text class="course-teacher">{{item.teacher}}</text>
+            </view>
+            <view class="course-status">
+              <text class="tag {{item.status === 'not-started' ? 'tag-warning' : (item.status === 'in-progress' ? 'tag-primary' : 'tag-secondary')}}">
+                {{item.status === 'not-started' ? '未开始' : (item.status === 'in-progress' ? '进行中' : '已结束')}}
+              </text>
+            </view>
+          </view>
+        </block>
+        <view class="empty-tip" wx:else>
+          <text>今日暂无课程</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作业提醒 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">作业提醒</text>
+        <text class="card-action" bindtap="navigateToHomework">查看更多</text>
+      </view>
+      <view class="card-body">
+        <block wx:if="{{homeworkReminders.length > 0}}">
+          <view 
+            class="homework-item" 
+            wx:for="{{homeworkReminders}}" 
+            wx:key="_id"
+            bindtap="navigateToHomeworkDetail"
+            data-id="{{item._id}}"
+          >
+            <view class="homework-info">
+              <text class="homework-name">{{item.title}}</text>
+              <text class="homework-desc">{{item.description}}</text>
+              <text class="homework-deadline">截止时间：{{item.deadline}}</text>
+            </view>
+            <view class="homework-status">
+              <text class="tag {{item.status === 'not-started' ? 'tag-danger' : (item.status === 'in-progress' ? 'tag-warning' : 'tag-secondary')}}">
+                {{item.status === 'not-started' ? '未开始' : (item.status === 'in-progress' ? '进行中' : '已完成')}}
+              </text>
+            </view>
+          </view>
+        </block>
+        <view class="empty-tip" wx:else>
+          <text>暂无作业提醒</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快速访问入口 -->
+    <view class="quick-access">
+      <view class="quick-access-item" bindtap="navigateToCourses">
+        <image class="quick-access-icon" src="/images/icon-course.png"></image>
+        <text class="quick-access-text">课程</text>
+      </view>
+      <view class="quick-access-item" bindtap="navigateToHomework">
+        <image class="quick-access-icon" src="/images/icon-homework.png"></image>
+        <text class="quick-access-text">作业</text>
+      </view>
+      <view class="quick-access-item" bindtap="navigateToQA">
+        <image class="quick-access-icon" src="/images/icon-qa.png"></image>
+        <text class="quick-access-text">答疑</text>
+      </view>
+      <view class="quick-access-item" bindtap="navigateToStudyStats">
+        <image class="quick-access-icon" src="/images/icon-stats.png"></image>
+        <text class="quick-access-text">统计</text>
+      </view>
+    </view>
+  </block>
+</view>
